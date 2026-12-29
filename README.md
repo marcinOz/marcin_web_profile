@@ -1,121 +1,29 @@
-# Marcin Oziemski — Personal Web Profile
+# INKED · Postać 3D
 
-A premium, highly interactive personal portfolio website showcasing engineering leadership, platform strategy, and technical execution. 
+W katalogu repozytorium uruchom `npm ci`, potem `npm run dev -- --hostname 127.0.0.1 --port 3030`. Sprawdzone na Node 24.3.0. Wymagany jest Node.js 24.
 
-The application is built on a modern frontend stack using **React 19**, **Vite 6**, **Tailwind CSS v4**, and **Motion** (Framer Motion) for fluid interactions. It features a custom interactive 3D mesh background, scroll-driven UI card state transitions, and responsive video embeds.
+## Zakres próby
 
----
+Przewiń stronę lub wybierz Androida na portrecie. Przeciągnij poziomo lub użyj strzałek, żeby obrócić przedramię. Home resetuje obrót. Kliknij Androida, aby otworzyć tekst, lub znak zespołu, aby wejść do historii Netguru. Escape zamyka panel. Zmiana języka zachowuje ujęcie. Każdy z siedmiu rozdziałów ma własny tatuaż. Po publikacjach i wystąpieniach przewiń do tarczy z wynikami, a następnie do fali, która zmienia się w góry z czterema gwiazdami. To ostatnie ujęcie na przedramieniu.
 
-## 🚀 Features
+## Blender
 
-*   **Interactive 3D Mesh Background**: A high-performance canvas-based 3D mesh background that dynamically reacts to cursor movements while retaining high readability of foreground content.
-*   **Vibrant Motion Animations**: Micro-animations, responsive layout transitions, and scroll-driven entry/exit card behaviors powered by `motion`.
-*   **Engineering Leadership Focus**: Highlights leadership roles, impact metrics (sprint predictability, cycle time improvements, store rating scaling), and professional writing/speaking.
-*   **Modern Styling & Theming**: Engineered using Tailwind CSS v4, custom HSL-tailored color palettes, Outfit/Inter typography, and glassmorphism cards.
-*   **Full Responsiveness & SEO**: Fully optimized for mobile and desktop, utilizing semantic HTML5 tags and accessibility standards.
-*   **Dockerized Deployment**: Fully containerized setup ready for server-side hosting with a custom Node.js serving wrapper.
+Aplikacja ładuje public/forearm.glb. Model powstał w układzie współrzędnych portretu. Zachowaj siatkę Forearm, UV i atrybut _centre, który wyznacza oś obrotu kolejnych przekrojów. Źródłem jest art/forearm.blend. Pliki art/marcin.blend i public/marcin.glb zawierają wcześniejszy model całej postaci.
 
----
+Po załadowaniu modelu przedramię 3D i wektorowe wykończenie mankietu zastępują odpowiedni fragment ilustracji. Android macha w pierwszej części przewinięcia, następnie obrót odsłania znak zespołu. Znak zamienia się w okrąg odsłaniający scenę Netguru z app/Portal.tsx. Ilustracja public/netguru.webp pochodzi z ImageGen. Otaczają ją pierścienie i światła rozmieszczone w przestrzeni CSS 3D. Po trzecim etapie portal zamyka się, a linia tuszu prowadzi przez szew UV do kompasu PM. Kliknięcie kompasu otwiera opis podejścia do produktu. Po kompasie kamera podąża za tuszem do sieci neuronowej. Impulsy zbiegają się na obwodzie portalu OLX. Po ostatnim kroku OLX kamera wraca do przedramienia i schodzi do kropli Impact. Trzy fale podkreślają odnośniki do wystąpienia i artykułów w app/impact.ts. Ilustracja public/olx.webp powstała w ImageGen. Treść obu historii znajduje się w app/netguru.ts i app/olx.ts. scene/Ink.ts rysuje kolejne pozy na teksturze UV w scene/material.ts. Przy ograniczonym ruchu i braku WebGL pozostaje ilustracja.
 
-## 🛠️ Tech Stack
+Poniższa komenda odtwarza i nadpisuje oba pliki przedramienia. Przed uruchomieniem zachowaj kopię ewentualnych ręcznych zmian.
 
-*   **Core**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
-*   **Bundler**: [Vite 6](https://vite.dev/)
-*   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-*   **Animations**: [Motion (Framer Motion)](https://motion.dev/)
-*   **Icons**: [Lucide React](https://lucide.dev/)
-*   **Deployment**: [Docker](https://www.docker.com/), [Google Cloud Run](https://cloud.google.com/run)
+    uv run --python 3.11 --with bpy==4.5.3 --with 'numpy<2' python art/forearm.py
 
----
+## Kontrola
 
-## 💻 Getting Started
+- `npm test` sprawdza dane PL i EN oraz format linków.
+- `npm run test:browser` uruchamia lokalny Chrome przez Playwright. Sprawdza wybór, obrót, klawiaturę, zmianę języka i warianty bez animacji.
+- `npm run build` i `npm run start -- --hostname 127.0.0.1 --port 3031` uruchamiają wersję produkcyjną. W drugim terminalu wykonaj `URL=http://127.0.0.1:3031 npm run test:perf`.
 
-### Prerequisites
+- `node tests/check-frames.mjs` zapisuje kadry dla każdego z dwóch rozmiarów ekranu w /tmp.
 
-*   **Node.js**: `v22.x` (or newer)
-*   **NPM**: `v10.x` (or newer)
+## Cloud Run
 
-### Installation
-
-Clone the repository and install the dependencies:
-
-```bash
-git clone git@github.com:marcinOz/marcin_web_profile.git
-cd marcin_web_profile
-npm install
-```
-
-### Local Development
-
-Run the Vite development server locally on `http://localhost:3000`:
-
-```bash
-npm run dev
-```
-
-### Production Build
-
-Compile the production-ready static assets (compiled into the `/dist` directory):
-
-```bash
-npm run build
-```
-
-To run the custom server wrapper locally for testing production behavior:
-
-```bash
-node server.cjs
-```
-
----
-
-## 📦 Docker & Deployment
-
-The project is configured for containerized deployment to **Google Cloud Run** using a custom shell script.
-
-### Local Container Build
-
-To build and run the Docker container locally:
-
-```bash
-# Build the Docker image
-docker build -t personal-page .
-
-# Run the container
-docker run -p 3000:3000 personal-page
-```
-
-### Deploying to GCP Cloud Run
-
-The deployment pipeline is fully automated in [deploy.sh](file:///Users/marcin.oziemski/antigravity/Personal-Page/deploy.sh):
-
-```bash
-chmod +x deploy.sh
-./deploy.sh
-```
-
-**What the deploy script does:**
-1.  Verifies/creates the Google Cloud Artifact Registry repository.
-2.  Submits the project to Google Cloud Build to build and push the Docker image.
-3.  Exports and updates the Cloud Run service configuration for the `my-google-ai-studio-applet` service.
-4.  Applies the updated revision dynamically.
-
----
-
-## 📁 Project Structure
-
-```text
-├── .agents/                 # Workspace customizations / AI agent instructions
-├── public/                  # Static assets (favicons, compressed loop videos)
-├── src/
-│   ├── components/
-│   │   └── MeshBackground.tsx  # Interactive Canvas-based 3D mesh background
-│   ├── App.tsx              # Main application page layout & components
-│   ├── index.css            # Base styles and Tailwind config
-│   ├── firebase.ts          # Firebase SDK initialization
-│   └── main.tsx             # Application entry point
-├── server.cjs               # Production Node.js server wrapper
-├── Dockerfile               # Multi-stage production build configuration
-├── deploy.sh                # Automated GCP Cloud Run deployment script
-└── vite.config.ts           # Vite application config
-```
+Obraz produkcyjny buduje `Dockerfile`. Wdrożenie ze źródeł wykonuje `gcloud run deploy personal-page --source . --project gen-lang-client-0214569817 --region us-west1 --allow-unauthenticated`.

@@ -1,7 +1,9 @@
 .git
 .agents
-.vscode
+.codex
+.next
 node_modules
-dist
-*.log
+art
+tests
+*.tsbuildinfo
 .env*
