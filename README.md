@@ -26,4 +26,4 @@ Poniższa komenda odtwarza i nadpisuje oba pliki przedramienia. Przed uruchomien
 
 ## Cloud Run
 
-Obraz produkcyjny buduje `Dockerfile`. Wdrożenie ze źródeł wykonuje `gcloud run deploy personal-page --source . --project gen-lang-client-0214569817 --region us-west1 --allow-unauthenticated`.
+Uruchom `./deploy.sh`, aby zbudować obraz i wdrożyć go do istniejącej usługi Cloud Run obsługującej marcinoziemski.pl.
