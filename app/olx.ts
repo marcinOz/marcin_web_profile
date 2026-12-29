@@ -8,11 +8,11 @@ export const olx = {
       },
       {
         title: 'Produkt i AI',
-        body: 'Odpowiadam też za produkt. Kiedy ktoś szuka roweru „na dojazdy do pracy”, o co agent powinien dopytać przed pokazaniem ofert?'
+        body: 'Odpowiadam też za produkt. Na przykładzie zakupu roweru sprawdzamy, jak AI może ułatwić całą ścieżkę zakupową — od sformułowania potrzeby po płatność.'
       },
       {
         title: 'Ewaluacje',
-        body: 'Piszę testy, które sprawdzają zachowanie AI w konkretnych sytuacjach. W przykładzie z rowerem sprawdziłbym, czy agent uwzględnił budżet i długość trasy.'
+        body: 'Piszę testy, które sprawdzają zachowanie AI w konkretnych sytuacjach. W przykładzie z rowerem sprawdziłbym, czy AI poprawnie wykorzystuje dane użytkownika do personalizacji wyników.'
       }
     ]
   },
@@ -25,11 +25,11 @@ export const olx = {
       },
       {
         title: 'Product and AI',
-        body: 'I also own product decisions. When someone asks for a bike “for my commute”, what should the agent ask before showing listings?'
+        body: 'I also own product decisions. Using a bike purchase as an example, we explore how AI can support the entire shopping journey, from expressing a clear intent to payment.'
       },
       {
         title: 'Evaluations',
-        body: 'I write evaluations to test AI behaviour in specific scenarios. For the bike example, I’d check whether the agent considered the budget and commute distance.'
+        body: 'I write evaluations to test AI behaviour in specific scenarios. For the bike example, I’d check whether AI uses customer data correctly to personalise the results.'
       }
     ]
   }

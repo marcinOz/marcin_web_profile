@@ -14,8 +14,7 @@ test('both languages have the same ordered chapters', () => {
   }
 });
 
-test('contact links use the expected schemes', () => {
-  assert.match(links.linkedin, /^https:\/\/www\.linkedin\.com\//);
-  assert.match(links.github, /^https:\/\/github\.com\//);
-  assert.match(links.email, /^mailto:[^@]+@[^@]+$/);
+test('contact links point to the correct profiles', () => {
+  assert.equal(links.linkedin, 'https://www.linkedin.com/in/marcin-oziemski/');
+  assert.equal(links.github, 'https://github.com/marcinOz');
 });

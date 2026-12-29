@@ -199,7 +199,7 @@ try {
     await page.locator('footer button').click()
     await atFraction(5.51)
     await page.getByRole('heading',{name:'Impact',exact:true}).waitFor()
-    for (const result of ['+4.7%', '2.0 → 4.5', '13 → 25']) await page.locator('.impactResults').getByText(result,{exact:true}).waitFor()
+    for (const result of ['<2 days', '>85%', '7 → 3', '13 → 25']) await page.locator('.impactResults').getByText(result,{exact:true}).waitFor()
     if(mode==='3d') await detail.click()
     else await page.locator('.read').click()
     await modal.waitFor()

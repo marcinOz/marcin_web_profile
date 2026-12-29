@@ -1,13 +1,15 @@
 export const impact = {
   pl: [
-    { value: '+4,7%', label: 'Wzrost konwersji z wyszukiwania ofert pracy do otwarcia ogłoszenia w OLX' },
-    { value: '2,0 → 4,5', label: 'Ocena aplikacji w sklepach po wdrożeniu modułu App Rating' },
-    { value: '13 → 25', label: 'Liczba inżynierów w zespole, który rozbudowałem' }
+    { value: '<2 dni', label: 'Skrócenie cycle time' },
+    { value: '>85%', label: 'Przewidywalność realizacji sprintów' },
+    { value: '7 → 3', label: 'Tygodnie pełnego cyklu informacji zwrotnej z eksperymentów w organizacji mobilnej' },
+    { value: '13 → 25', label: 'Rozwój zespołu, uporządkowanie rytmu dostarczania i standardów pracy dla około 25 inżynierów' }
   ],
   en: [
-    { value: '+4.7%', label: 'Increase in conversion from OLX Jobs search to listing views' },
-    { value: '2.0 → 4.5', label: 'App store rating after we launched the App Rating module' },
-    { value: '13 → 25', label: 'Engineers on the team I grew' }
+    { value: '<2 days', label: 'Reduced cycle time' },
+    { value: '>85%', label: 'Sprint predictability' },
+    { value: '7 → 3', label: 'Weeks for the full experimentation feedback cycle across the mobile organization' },
+    { value: '13 → 25', label: 'Grew the team, structured delivery cadence and established clear operational standards for around 25 engineers' }
   ]
 } as const
 

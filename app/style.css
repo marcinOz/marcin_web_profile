@@ -194,10 +194,12 @@ section[data-impact=true] .chapter{font-size:min(7vw,12vh);max-width:5.7em}
 .impactResults strong{font:800 min(3.2vw,5.4vh) 'Barlow Condensed';color:#b82d12;white-space:nowrap}
 .impactResults p{margin:0;font-size:clamp(13px,1.1vw,18px);line-height:1.35;font-weight:600}
 @media(max-aspect-ratio:9/10){
+ section[data-impact=true]{top:49%}
  .impactResults{margin-top:1.4svh;width:96%}
- .impactResults>div{padding:.8svh 0;grid-template-columns:34% 1fr}
+ .impactResults>div{padding:.45svh 0;grid-template-columns:34% 1fr}
  .impactResults strong{font-size:min(6.6vw,3.8svh)}
- .impactResults p{font-size:clamp(11px,1.6svh,17px)}
+ .impactResults p{font-size:clamp(11px,1.5svh,17px);line-height:1.25}
+ section[data-impact=true] .read{margin-top:1svh}
  section[data-impact=true] .chapter{font-size:min(9vw,5.6svh);max-width:none}
  .works{width:96%;margin-top:1.8svh}
  .works a{font-size:clamp(12px,1.8svh,18px);padding:1svh 0;gap:.45em;min-height:34px}

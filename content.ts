@@ -4,7 +4,7 @@ export const content = {
       id: 'engineering',
       title: 'Inżynieria',
       body: 'Zaczynałem od kodu i architektury aplikacji mobilnych. Dziś dbam o jakość platformy i sposób, w jaki zespoły dostarczają oprogramowanie.',
-      story: 'Pracę w oprogramowaniu zacząłem w 2012 roku. Tworzyłem projekty w Androidzie, Unity i Adobe Flash, a później rozwijałem się jako programista Androida. Jako konsultant wspierałem innych programistów w kwestiach architektury i spójności kodu.\n\nW Netguru zajmowałem się również Flutterem. Od strony technicznej poznawałem potrzeby zespołów, które później wspierałem jako lider. W OLX prowadziłem też zespół Mobile App Platform.'
+      story: 'Pracę w oprogramowaniu zacząłem w 2012 roku. Tworzyłem projekty w Androidzie, Unity i Adobe Flash, a później rozwijałem się jako programista Androida. Jako konsultant wspierałem innych programistów w kwestiach architektury i spójności kodu.\n\nW Netguru zajmowałem się również Flutterem. Pracowałem też krótko przy stronach w React oraz backendzie w Spring i Kotlinie. Mam certyfikat AWS Certified Cloud Practitioner.\n\nJako lider prowadziłem zespoły projektowe, Design System oraz zespoły platformowe, w tym Mobile App Platform w OLX.'
     },
     {
       id: 'em',
@@ -34,7 +34,7 @@ export const content = {
       id: 'impact',
       title: 'Rezultaty',
       body: 'Wybrane wyniki pracy nad produktem i rozwojem zespołu.',
-      story: 'W OLX pracowałem nad wyszukiwaniem ofert pracy. Mierzyliśmy, jak często użytkownicy przechodzą z wyników wyszukiwania do ogłoszenia. Po zmianach konwersja wzrosła o 4,7%.\n\nPo wdrożeniu modułu App Rating ocena aplikacji w sklepach wzrosła z 2,0 do 4,5.\n\nRozbudowałem zespół z 13 do 25 inżynierów. Uporządkowałem podział odpowiedzialności i ustaliłem, jak planujemy pracę i wdrażamy zmiany.'
+      story: 'Skróciłem cycle time do mniej niż dwóch dni i zwiększyłem przewidywalność sprintów do ponad 85%.\n\nW całej organizacji mobilnej skróciłem pełny cykl informacji zwrotnej z eksperymentów z około siedmiu do trzech tygodni.\n\nRozbudowałem zespół z 13 do 25 inżynierów, uporządkowałem rytm dostarczania i ustaliłem jasne standardy pracy.'
     },
     {
       id: 'beyond',
@@ -48,7 +48,7 @@ export const content = {
       id: 'engineering',
       title: 'Engineering',
       body: 'I started with code and mobile architecture. Today I focus on platform quality and how teams deliver software.',
-      story: 'I started working in software in 2012, building projects with Android, Unity and Adobe Flash. I went on to specialize in Android, supporting other developers with architecture and code consistency.\n\nAt Netguru I also worked with Flutter. My hands-on experience informed how I supported teams as a leader. At OLX, I also led the Mobile App Platform team.'
+      story: 'I started working in software in 2012, building projects with Android, Unity and Adobe Flash. I went on to specialize in Android, supporting other developers with architecture and code consistency.\n\nAt Netguru I also worked with Flutter. I briefly worked on React websites and backends using Spring and Kotlin. I hold the AWS Certified Cloud Practitioner certification.\n\nAs a leader, I have led project, Design System and platform teams, including Mobile App Platform at OLX.'
     },
     {
       id: 'em',
@@ -78,7 +78,7 @@ export const content = {
       id: 'impact',
       title: 'Impact',
       body: 'Selected product and team outcomes.',
-      story: 'At OLX, I worked on Jobs search. We tracked how often people opened a listing from the search results. After the changes, conversion increased by 4.7%.\n\nAfter we rolled out the App Rating module, the app’s store rating rose from 2.0 to 4.5.\n\nI grew a team from 13 to 25 engineers, clarified responsibilities and established how we planned and shipped changes.'
+      story: 'I reduced cycle time to under two days and increased sprint predictability to over 85%.\n\nAcross the mobile organization, I reduced the full experimentation feedback cycle from around seven weeks to three.\n\nI grew a team from 13 to 25 engineers, structured the delivery cadence and established clear operational standards.'
     },
     {
       id: 'beyond',
@@ -91,6 +91,5 @@ export const content = {
 
 export const links = {
   linkedin: 'https://www.linkedin.com/in/marcin-oziemski/',
-  github: 'https://github.com/marcin-oziemski',
-  email: 'mailto:oziemski.marcin@gmail.com'
+  github: 'https://github.com/marcinOz'
 } as const;

@@ -118,7 +118,7 @@ export default function Home(){
         <nav>
           <button onClick={()=>open(-2)}><span className="menuIcon"/> {pl?'Rozdziały':'Chapters'}</button>
           <button aria-label={pl?'Switch to English':'Zmień na polski'} onClick={()=>setLang(pl?'en':'pl')}><span className={pl?'':'dim'}>PL</span><span className="slash">/</span><span className={pl?'dim':''}>EN</span></button>
-          <a className="contact" href={links.email}>{pl?'Kontakt':'Contact'} <span>↗</span></a>
+          <a className="contact" href={links.linkedin}>{pl?'Kontakt':'Contact'} <span>↗</span></a>
         </nav>
       </header>
       <div className="art" inert={inside} style={{'--zoom':zoom} as CSSProperties}>
@@ -177,7 +177,7 @@ export default function Home(){
           panel>=0&&<><button className="back" onClick={()=>open(-2)}>← {pl?'Rozdziały':'Chapters'}</button>
           <h2>{chapters[panel].title}</h2>
           {chapters[panel].story.split('\n\n').map(s=><p key={s}>{s}</p>)}</>}
-        <aside><a href={links.linkedin}>LinkedIn ↗</a><a href={links.github}>GitHub ↗</a><a href={links.email}>Email ↗</a></aside>
+        <aside><a href={links.linkedin}>LinkedIn ↗</a><a href={links.github}>GitHub ↗</a></aside>
       </article>
     </dialog>
   </main>
