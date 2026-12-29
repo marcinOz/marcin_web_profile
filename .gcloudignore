@@ -1,0 +1,10 @@
+.gcloudignore
+.git
+.agents
+.codex
+.next
+node_modules
+art
+test-results
+*.tsbuildinfo
+.env*
