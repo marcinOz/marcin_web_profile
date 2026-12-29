@@ -69,14 +69,14 @@ function CentralGraphic({ hideCards }: { hideCards: boolean }) {
               },
               {
                 icon: <Smartphone size={18} />,
-                title: "Mobile Platform",
-                desc: "Flutter & Scaling",
+                title: "Product Development",
+                desc: "From idea to impact",
                 bg: "bg-tertiary-container text-on-tertiary-container"
               },
               {
                 icon: <Bot size={18} />,
-                title: "AI Engineering",
-                desc: "Workflow Productivity",
+                title: "Applied AI",
+                desc: "Products & engineering workflows",
                 bg: "bg-secondary-container text-on-secondary-container"
               }
             ].map((card, i) => (
@@ -197,13 +197,13 @@ export default function App() {
           <section className="min-h-screen flex flex-col md:flex-row justify-between items-center" id="hero">
           <div className="content-column pt-4 md:pt-40">
             <h1 className="chapter-heading">
-              Engineering leadership for teams at scale.
+              Building products and teams with AI.
             </h1>
             <p className="text-xl md:text-2xl text-slate-600 font-medium leading-relaxed mb-8">
-              I lead platform and product engineering teams, improve delivery systems, and turn complex transformations into structured execution.
+              I lead engineering and product teams, bringing people, technology, and AI together to build useful products.
             </p>
             <p className="text-slate-500 font-body leading-relaxed mb-10 max-w-sm">
-              I currently lead Mobile App Platform and Big Bets work at OLX, managing around 25 engineers across multiple workstreams. My background spans Android, Flutter, incident management, and AI-powered workflows.
+              At OLX, I lead engineering and product for Agentic Marketplace. I bring AI into the product, write evaluations, and help teams make AI part of how they build software.
             </p>
             <div className="bg-white/60 backdrop-blur border border-slate-200 px-6 py-4 rounded-full inline-flex items-center gap-3">
               <Mail className="text-primary" size={20} />
@@ -217,7 +217,7 @@ export default function App() {
           <div className="content-column">
             <div className="sticky top-[80px] md:top-[120px]">
               <h2 className="chapter-heading">Selected Impact</h2>
-              <p className="text-slate-500 text-lg max-w-xs">Tangible results from leading organizations and scaling delivery ecosystems.</p>
+              <p className="text-slate-500 text-lg max-w-xs">A few examples of the work, teams, and products I’ve helped move forward.</p>
             </div>
           </div>
           <div className="content-column flex flex-col gap-6">
@@ -226,8 +226,8 @@ export default function App() {
               <p className="text-slate-900 font-semibold text-lg">Led a 25-engineer organization across platform and product workstreams at OLX</p>
             </div>
             <div className="impact-card">
-              <div className="text-tertiary font-bold text-xs uppercase mb-2 tracking-widest">Strategy</div>
-              <p className="text-slate-900 font-semibold text-lg">Conceived and led the Jobs Verticalization Task Force, combining business delivery with Flutter migration</p>
+              <div className="text-tertiary font-bold text-xs uppercase mb-2 tracking-widest">Product delivery</div>
+              <p className="text-slate-900 font-semibold text-lg">Led Jobs search improvements that increased ad-view conversion by 4.7%</p>
             </div>
             <div className="impact-card">
               <div className="text-secondary font-bold text-xs uppercase mb-2 tracking-widest">Scaling</div>
@@ -235,15 +235,15 @@ export default function App() {
             </div>
             <div className="impact-card">
               <div className="text-emerald-600 font-bold text-xs uppercase mb-2 tracking-widest">Metrics</div>
-              <p className="text-slate-900 font-semibold text-lg">Improved sprint predictability to 80%+ with a median cycle time of around 5 days</p>
+              <p className="text-slate-900 font-semibold text-lg">Improved sprint predictability to 80%+ with a median cycle time under 2 days</p>
             </div>
             <div className="impact-card">
               <div className="text-amber-600 font-bold text-xs uppercase mb-2 tracking-widest">Product</div>
               <p className="text-slate-900 font-semibold text-lg">Rolled out the App Rating module, improving store ratings from 2.0 to 4.5</p>
             </div>
             <div className="impact-card">
-              <div className="text-slate-500 font-bold text-xs uppercase mb-2 tracking-widest">Process</div>
-              <p className="text-slate-900 font-semibold text-lg">Created a cross-organizational Mobile Incident Group shift from reactive to proactive</p>
+              <div className="text-slate-500 font-bold text-xs uppercase mb-2 tracking-widest">AI in practice</div>
+              <p className="text-slate-900 font-semibold text-lg">Introduced Cursor at OLX and helped teams adopt AI-assisted software development</p>
             </div>
           </div>
         </section>
@@ -252,7 +252,7 @@ export default function App() {
           <div className="content-column">
             <div className="sticky top-[80px] md:top-[120px]">
               <h2 className="chapter-heading">Experience</h2>
-              <p className="text-slate-500 text-lg max-w-xs">A career built at the intersection of technical excellence and strategic engineering management.</p>
+              <p className="text-slate-500 text-lg max-w-xs">From mobile development to leading teams and building AI-powered products.</p>
             </div>
           </div>
           <div className="content-column">
@@ -260,20 +260,20 @@ export default function App() {
               <div className="relative pl-12 border-l-2 border-primary/20">
                 <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-primary ring-8 ring-primary/5"></div>
                 <span className="text-sm font-bold text-primary block mb-1">Present</span>
-                <h3 className="text-2xl font-bold text-slate-900">Engineering Manager, OLX</h3>
-                <p className="text-slate-600 mt-2 leading-relaxed">Leading mobile platform and product workstreams across multiple business units. Managing technical roadmap and organizational health.</p>
+                <h3 className="text-2xl font-bold text-slate-900">Engineering Manager &amp; Product Manager, OLX</h3>
+                <p className="text-slate-600 mt-2 leading-relaxed">Leading engineering and product for Agentic Marketplace. I work on bringing AI into the product, writing evaluations, and improving AI-assisted development across the team and company.</p>
               </div>
               <div className="relative pl-12 border-l-2 border-slate-200">
                 <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-slate-300"></div>
                 <span className="text-sm font-bold text-slate-400 block mb-1">Previous</span>
                 <h3 className="text-2xl font-bold text-slate-900">Engineering Lead, Netguru</h3>
-                <p className="text-slate-600 mt-2 leading-relaxed">Managed multi-project delivery, engineering quality, and stakeholder alignment across a portfolio of products.</p>
+                <p className="text-slate-600 mt-2 leading-relaxed">Led cross-functional teams across client projects, coached engineers, and shaped engineering quality and delivery.</p>
               </div>
               <div className="relative pl-12 border-l-2 border-slate-200">
                 <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-slate-300"></div>
                 <span className="text-sm font-bold text-slate-400 block mb-1">Background</span>
                 <h3 className="text-2xl font-bold text-slate-900">Senior Android / Flutter Leader</h3>
-                <p className="text-slate-600 mt-2 leading-relaxed">Built Flutter capability from scratch, owned hiring pipelines, and grew from senior IC into engineering leadership.</p>
+                <p className="text-slate-600 mt-2 leading-relaxed">Built the Flutter practice at Netguru, worked as an Android and Flutter developer, and grew from hands-on engineering into leadership.</p>
               </div>
             </div>
           </div>
@@ -284,7 +284,7 @@ export default function App() {
             <div className="sticky top-[80px] md:top-[120px]">
               <h2 className="chapter-heading">Writing & Speaking</h2>
               <p className="text-lg text-slate-600 leading-relaxed max-w-sm">
-                I share insights about mobile engineering, architecture, and developer workflows through articles and conference talks.
+                I share what I learn about engineering, teams, and technology through articles and talks.
               </p>
             </div>
           </div>
@@ -300,7 +300,7 @@ export default function App() {
               <a className="flex items-center justify-between p-6 bg-white/60 rounded-2xl border border-slate-100 hover:border-primary transition-all group shadow-sm" href="https://www.linkedin.com/in/marcin-oziemski/" target="_blank" rel="noopener noreferrer">
                 <div className="flex flex-col">
                   <span className="font-bold text-slate-900">LinkedIn</span>
-                  <span className="text-xs text-slate-500">Thought Leadership</span>
+                  <span className="text-xs text-slate-500">Ideas &amp; conversations</span>
                 </div>
                 <ExternalLink className="text-slate-300 group-hover:text-primary transition-colors" size={20} />
               </a>
@@ -329,14 +329,14 @@ export default function App() {
           <div className="content-column">
             <h2 className="chapter-heading">About</h2>
             <p className="text-xl text-slate-600 leading-relaxed">
-              I’m based in Gdańsk, Poland, and I enjoy working at the intersection of engineering leadership, platform thinking, and product delivery. I’m especially interested in mobile ecosystems, organization design, and using AI tools in practical, team-friendly ways.
+              I’m based in Gdańsk, Poland. My background is in mobile engineering and building teams; today, I’m focused on leading products and helping people use AI in their everyday work. I use AI throughout my own work, from product development to engineering workflows.
             </p>
           </div>
           <div className="content-column">
             <div className="glass-card p-10 md:p-14 rounded-[3rem] text-center border-primary/20 bg-white/80 shadow-2xl relative overflow-hidden group" id="contact">
               <div className="absolute inset-0 hero-gradient opacity-0 group-hover:opacity-[0.02] transition-opacity duration-700 pointer-events-none"></div>
               <h3 className="text-3xl font-headline font-extrabold text-slate-900 mb-8">
-                Building a platform, scaling engineering teams, or improving delivery systems?
+                Interested in engineering leadership, product development, or putting AI to work?
               </h3>
               <a 
                 href="https://www.linkedin.com/in/marcin-oziemski"

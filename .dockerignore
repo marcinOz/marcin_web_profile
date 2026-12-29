@@ -1,0 +1,7 @@
+.git
+.agents
+.vscode
+node_modules
+dist
+*.log
+.env*
