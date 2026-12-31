@@ -1,10 +1,14 @@
 'use client'
-import {Component, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
+import {Component, memo, useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react'
 import dynamic from 'next/dynamic'
+import {usePathname} from 'next/navigation'
+import {baseUrl,metadataFor,structuredData,type Language} from './seo'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {content,links} from '../content'
 import {impact, works} from './impact'
+import {netguru} from './netguru'
+import {olx} from './olx'
 import {timelineEnd, framing, portraitMarks} from '../scene/timeline'
 import {Portal} from './Portal'
 import {Portrait} from './Portrait'
@@ -19,8 +23,29 @@ class SafeScene extends Component<{children:ReactNode; fail:()=>void}> {
 
 const destinations=[.6,1,2.6,3.06,4.8,5.51,timelineEnd]
 const clamp=gsap.utils.clamp(0,1)
-export default function Home(){
-  const [lang,setLang]=useState<'pl'|'en'>('pl')
+// Change language in place so the WebGL canvas keeps its rotation and scroll position.
+export default function Experience({initialLang}:{initialLang:Language}){
+  const path=usePathname()
+  const lang=path==='/en'?'en':path==='/pl'?'pl':initialLang
+  useEffect(()=>{
+    document.documentElement.lang=lang
+    const {description,openGraph}=metadataFor(lang)
+    const url=baseUrl+openGraph.url
+    document.querySelector('link[rel=canonical]')?.setAttribute('href',url)
+    document.querySelector('meta[name=description]')?.setAttribute('content',description)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content',description)
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content',url)
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content',openGraph.locale)
+  },[lang])
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html:JSON.stringify(structuredData(lang)).replace(/</g,'\\u003c')
+    }}/>
+    <PortraitExperience lang={lang}/>
+  </>
+}
+
+function PortraitExperience({lang}:{lang:Language}){
   const [fraction,setProgress]=useState(0)
   const progress=fraction*timelineEnd
   const [motion,setMotion]=useState(false)
@@ -98,7 +123,6 @@ export default function Home(){
     setProgress(scroll.progress)
     return ()=>{media.removeEventListener('change',configure);scroll.kill();glide.tween.kill()}
   },[])
-  useEffect(()=>{document.documentElement.lang=lang},[lang])
   useEffect(()=>{
     if(panel===-1)return
     const node=dialog.current!
@@ -117,7 +141,11 @@ export default function Home(){
         </button>
         <nav>
           <button onClick={()=>open(-2)}><span className="menuIcon"/> {pl?'Rozdziały':'Chapters'}</button>
-          <button aria-label={pl?'Switch to English':'Zmień na polski'} onClick={()=>setLang(pl?'en':'pl')}><span className={pl?'':'dim'}>PL</span><span className="slash">/</span><span className={pl?'dim':''}>EN</span></button>
+          <a href={pl?'/en':'/pl'} role="button" aria-label={pl?'Switch to English':'Zmień na polski'} onClick={event=>{
+            if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+            event.preventDefault()
+            window.history.pushState(null,'',event.currentTarget.href)
+          }}><span className={pl?'':'dim'}>PL</span><span className="slash">/</span><span className={pl?'dim':''}>EN</span></a>
           <a className="contact" href={links.linkedin}>{pl?'Kontakt':'Contact'} <span>↗</span></a>
         </nav>
       </header>
@@ -174,11 +202,28 @@ export default function Home(){
         <button className="close" onClick={close} aria-label={pl?'Zamknij':'Close'}>×</button>
         {panel===-2?<><h2>{pl?'Rozdziały':'Chapters'}</h2>
           {chapters.map((c,i)=><button className="row" key={c.id} onClick={()=>{close();requestAnimationFrame(()=>go(destinations[i]))}}><small>0{i+1}</small>{c.title}<span>↗</span></button>)}</>:
-          panel>=0&&<><button className="back" onClick={()=>open(-2)}>← {pl?'Rozdziały':'Chapters'}</button>
-          <h2>{chapters[panel].title}</h2>
-          {chapters[panel].story.split('\n\n').map(s=><p key={s}>{s}</p>)}</>}
+          panel>=0&&<button className="back" onClick={()=>open(-2)}>← {pl?'Rozdziały':'Chapters'}</button>
+        }
+        <Stories lang={lang} panel={panel}/>
         <aside><a href={links.linkedin}>LinkedIn ↗</a><a href={links.github}>GitHub ↗</a></aside>
       </article>
     </dialog>
   </main>
 }
+
+// Keep the full chapter text in the initial HTML without rebuilding it on every scroll frame.
+const Stories=memo(function Stories({lang,panel}:{lang:'pl'|'en',panel:number}){
+  return content[lang].map((item,i)=>{
+    const portal=item.id==='em'?netguru[lang]:item.id==='ai'?olx[lang]:null
+    return <div key={item.id} className="story" hidden={panel!==i}>
+      <h2>{item.title}</h2>
+      <div className="summary">
+        <p>{item.body}</p>
+        {portal?.steps.map(step=><div key={step.title}><h3>{step.title}</h3><p>{step.body}</p></div>)}
+        {item.id==='knowledge'&&<ul>{works.map(work=><li key={work.url}><a href={work.url}>{work.title} ↗</a></li>)}</ul>}
+        {item.id==='impact'&&<ul>{impact[lang].map(result=><li key={result.value}>{result.value} · {result.label}</li>)}</ul>}
+      </div>
+      {item.story.split('\n\n').map(s=><p key={s}>{s}</p>)}
+    </div>
+  })
+})

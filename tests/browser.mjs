@@ -3,13 +3,25 @@ import assert from 'node:assert/strict'
 
 const browser = await chromium.launch({channel:'chrome'})
 try {
+  const base=process.env.URL || 'http://127.0.0.1:3030/'
+  const reader=await browser.newPage({javaScriptEnabled:false})
+  for(const lang of ['pl','en']){
+    await reader.goto(new URL('/'+lang,base).href)
+    assert.equal(await reader.locator('.story:visible h2').count(),7)
+    assert.equal(await reader.locator('.summary:visible h3').count(),6)
+    const data=JSON.parse(await reader.locator('script[type="application/ld+json"]').textContent())
+    assert.equal(data.inLanguage,lang)
+    assert.equal(data.url,await reader.locator('link[rel=canonical]').getAttribute('href'))
+    assert.equal(data.mainEntity.name,'Marcin Oziemski')
+  }
+  await reader.close()
   await Promise.all([[1440,900,'3d'],[390,844,'3d'],[360,740,'reduce'],[768,1024,'fallback']].map(async ([width,height,mode])=>{
     const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<800,reducedMotion:mode==='reduce'?'reduce':'no-preference'})
     page.setDefaultTimeout(5000)
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     if(mode==='fallback') await page.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null})
-    await page.goto(process.env.URL || 'http://127.0.0.1:3030/')
+    await page.goto(base)
     await page.waitForLoadState('networkidle')
     await page.getByRole('button',{name:'Switch to English'}).click()
 
@@ -56,6 +68,14 @@ try {
       await page.mouse.up()
       await page.waitForTimeout(200)
       assert.ok(!before.equals(await page.screenshot()))
+      const originalCanvas=await canvas.elementHandle()
+      await page.getByRole('button',{name:'Zmień na polski'}).click()
+      await page.waitForSelector('html[lang=pl] link[rel=canonical][href$="/pl"]',{state:'attached'})
+      await atFraction(.6)
+      await page.goBack()
+      await page.waitForSelector('html[lang=en] link[rel=canonical][href$="/en"]',{state:'attached'})
+      await atFraction(.6)
+      assert.ok(await originalCanvas.evaluate(node=>node===document.querySelector('canvas')))
       await page.locator('.stage > [role=button]').press('Home')
       await page.waitForTimeout(550)
       await selectDetail('Android')
@@ -73,7 +93,7 @@ try {
       await detail.click()
       await atFraction(1.42)
       await page.locator('.portal .read').click()
-      await modal.getByText(/Netguru/).first().waitFor()
+      await modal.getByText(/Netguru/).filter({visible:true}).first().waitFor()
       await page.keyboard.press('Escape')
       await page.evaluate(()=>{
         window.scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*.6/6.36,behavior:'instant'})
@@ -84,7 +104,7 @@ try {
       await atFraction(1)
     } else {
       await page.locator('.read').click()
-      await modal.getByText(/Netguru/).first().waitFor()
+      await modal.getByText(/Netguru/).filter({visible:true}).first().waitFor()
       await page.keyboard.press('Escape')
     }
     await page.locator('footer button').click()
@@ -162,7 +182,7 @@ try {
     await modal.waitFor({state:'hidden'})
     await atFraction(1)
     await page.locator('.read').click()
-    await modal.getByText(/Netguru/).first().waitFor()
+    await modal.getByText(/Netguru/).filter({visible:true}).first().waitFor()
     await page.keyboard.press('Escape')
     await modal.waitFor({state:'hidden'})
 
